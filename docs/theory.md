@@ -8,8 +8,8 @@ $$-\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2} + V(x)\psi(x) = E\psi(x)$$
 It is the same for both harmonic and anharmonic oscilators.
 Major difference is contained within potential energy term:
 
-V(x)\psi(x)
+$$-\V(x)\psi(x)$$
 
-Kinetic energy term - $$-\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2} -  remains unchanged. 
+Kinetic energy term - $$-\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2}$$ -  remains unchanged. 
 
 
