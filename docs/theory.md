@@ -16,12 +16,29 @@ Kinetic energy term - $$-\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2}$$ -  remains 
 Mathematic method applied explained and derived below. 
 
 
-At its core, I use two things: Tylor Series and Linear algebra. 
-In the README.md I mention that I use finite difference method but let me elaborate what constituties it. 
+At its core, I use two things: Taylor series and linear algebra.
 
-We use finite difference method to approximate value of a derivative of some unknown function when we know just some values on the grid but don't actually have a formula for the actual function (it would have bene too easy but function is a thing we are trying to solve for so naturally we don't have it). 
+In the README.md I mention that I use the finite difference method, but let me elaborate on what constitutes it.
 
-df/dt = lim delta t - > f(t+deltat) - f(t) / delta t
+We use the finite difference method to approximate the value of a derivative of some unknown function when we know just some values on the grid but don't actually have a formula for the function (that would have been too easy, but the function is the thing we are trying to solve for, so naturally we don't have it).
+
+The derivative is defined as a limit:
+
+$$
+\frac{df}{dt} = \lim_{\Delta t \to 0} \frac{f(t+\Delta t) - f(t)}{\Delta t}
+$$
+
+We can relax the condition $\Delta t \to 0$ and instead keep $\Delta t$ small but finite, so we get the following approximation:
+
+$$
+\frac{df}{dt} \approx \frac{f(t+\Delta t) - f(t)}{\Delta t}
+$$
+
+Now let's make use of Taylor series. $f(t+\Delta t)$ can be represented as the following:
+
+$$
+f(t+\Delta t) = f(t) + \Delta t\, f'(t) + \frac{\Delta t^2}{2!} f''(t) + \frac{\Delta t^3}{3!} f'''(t) + \dots
+$$
 
 
 
