@@ -12,4 +12,8 @@ $$-\{V(x)\psi(x)}$$
 
 Kinetic energy term - $$-\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2}$$ -  remains unchanged. 
 
+Mathematic method applied explained and derived below:
+
+
+
 
