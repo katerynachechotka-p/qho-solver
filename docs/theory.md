@@ -25,13 +25,13 @@ We use the finite difference method to approximate the value of a derivative of 
 The derivative is defined as a limit:
 
 $$
-\frac{df}{dt} = \lim_{\Delta t \to 0} \frac{f(t+\Delta t) - f(t)}{\Delta t}
+\frac{df}{dx} = \lim_{\Delta x \to 0} \frac{f(x+\Delta x) - f(x)}{\Delta x}
 $$
 
-We can relax the condition $\Delta t \to 0$ and instead keep $\Delta t$ small but finite, so we get the following approximation:
+We can relax the condition $\Delta x \to 0$ and instead keep $\Delta x$ small but finite, so we get the following approximation:
 
 $$
-\frac{df}{dt} \approx \frac{f(t+\Delta t) - f(t)}{\Delta t}
+\frac{df}{dx} \approx \frac{f(x+\Delta x) - f(x)}{\Delta x}
 $$
 
 Now let's make use of Taylor series. $f(t+\Delta t)$ can be represented as the following:
