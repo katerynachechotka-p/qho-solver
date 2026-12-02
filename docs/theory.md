@@ -41,6 +41,19 @@ f(t+\Delta t) = f(t) + \Delta t\, f'(t) + \frac{\Delta t^2}{2!} f''(t) + \frac{\
 $$
 
 
+Finally, as we substitute $f(t+\Delta t)$ into the approximation formula, we derive the following equation:
+
+$$\frac{f(t+\Delta t) - f(t)}{\Delta t} = \frac{\left(f(t) + \frac{\Delta t}{1!}f'(t) + \frac{\Delta t^2}{2!}f''(t) + \frac{\Delta t^3}{3!}f'''(t) + \dots\right) - f(t)}{\Delta t}$$
+
+The $f(t)$ term in the Taylor series and $-f(t)$ cancel each other out, and each $\Delta t$ has its power reduced by $1$ due to the division:
+
+$$\Rightarrow f'(t) + \frac{\Delta t}{2!}f''(t) + \frac{\Delta t^2}{3!}f'''(t) + \dots$$
+
+Here, $f'(t)$ is our exact derivative, which means every subsequent term represents truncation error. Because the leading error term scales linearly with $\Delta t$ (making this a first-order accurate method, or $\mathcal{O}(\Delta t)$), reducing the error by a factor of $100$ requires reducing $\Delta t$ by a factor of $100$ as well—which is not computationally ideal.
+
+This is an example of a **forward difference**. There are also **backward** and **central** differences, which use $f(t) - f(t-\Delta t)$ and $f(t+\Delta t) - f(t-\Delta t)$ in the numerator, respectively.
+
+However, the Schrödinger equation is not a first-order differential equation—it is a second-order differential equation (in space), so we need to go a step further to generalize our finite difference method for second-order differential equations.
 
 
 
