@@ -1,7 +1,7 @@
 """Grid convergence test for the finite-difference QHO solver.
 
-Ground-state error |E0 - 1/2| should scale as dx^2 (3-point stencil),
-with the leading term predicted analytically as -dx^2/32.
+Ground-state error |E0 - 1/2| should scale as dx^2,
+with the leading term predicted analytically as -dx^2/32. 
 """
 import numpy as np
 import matplotlib.pyplot as plt
