@@ -55,10 +55,39 @@ This is an example of a **forward difference**. There are also **backward** and 
 
 However, the Schrödinger equation is not a first-order differential equation—it is a second-order differential equation (in space), so we need to go a step further to generalize our finite difference method for second-order differential equations.
 
+The second derivative is the derivative of the first derivative. Since this project uses the **central difference** method, I write it with half steps on each side of $t$:
 
+$$
+\frac{d^2 f}{dt^2} = \lim_{\Delta t \to 0} \frac{f'(t+\tfrac{\Delta t}{2}) - f'(t-\tfrac{\Delta t}{2})}{\Delta t}
+$$
 
+It is important to stay consistent about which scheme (forward, backward or central difference) is used throughout. In this project, I use central differences everywhere.
 
+We already know how to express first-order derivatives with finite differences. The goal is to combine Taylor expansions so that the quantity we want, $\frac{d^2 f}{dt^2}$, is isolated, and everything left over becomes the error term.
 
+Expanding $f$ one step forward and one step backward:
+
+$$
+f(t+\Delta t) = f(t) + \Delta t\, f'(t) + \frac{\Delta t^2}{2} f''(t) + \frac{\Delta t^3}{6} f'''(t) + \frac{\Delta t^4}{24} f''''(t) + \dots
+$$
+
+$$
+f(t-\Delta t) = f(t) - \Delta t\, f'(t) + \frac{\Delta t^2}{2} f''(t) - \frac{\Delta t^3}{6} f'''(t) + \frac{\Delta t^4}{24} f''''(t) - \dots
+$$
+
+Adding the two expansions cancels all odd-order terms ($f'$, $f'''$, ...):
+
+$$
+f(t+\Delta t) + f(t-\Delta t) = 2f(t) + \Delta t^2 f''(t) + \frac{\Delta t^4}{12} f''''(t) + \dots
+$$
+
+Subtracting $2f(t)$ removes the zeroth-order term, and dividing by $\Delta t^2$ isolates the second derivative. This gives the **three-point stencil**:
+
+$$
+f''(t) = \frac{f(t+\Delta t) - 2f(t) + f(t-\Delta t)}{\Delta t^2} - \frac{\Delta t^2}{12} f''''(t) + \dots
+$$
+
+The last term is the error. It scales as $\Delta t^2$, so the method is **second-order accurate**: halving the step size reduces the error by about a factor of 4.
 
 
 
