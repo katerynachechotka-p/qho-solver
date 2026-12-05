@@ -89,5 +89,10 @@ $$
 
 The last term is the error. It scales as $\Delta t^2$, so the method is **second-order accurate**: halving the step size reduces the error by about a factor of 4.
 
+## References
+
+- D. J. Griffiths, *Introduction to Quantum Mechanics*, Ch. 2 (harmonic oscillator)
+- S. Brunton, "Numerical Differentiation with Finite Difference Derivatives" (YouTube lecture)
+- R. J. LeVeque, *Finite Difference Methods for Ordinary and Partial Differential Equations*, Ch. 1
 
 
