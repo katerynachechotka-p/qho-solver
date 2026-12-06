@@ -59,7 +59,8 @@ qho_1d.py - #main QHO solver
 
 anharmonic_extension.py - #anharmonic extension + perturbation theory
 
-plots/ - #all output figures
+figures/ - #all output figures
+docs/ - theory documentations written on my own, mathematical derivations 
 
 
 
