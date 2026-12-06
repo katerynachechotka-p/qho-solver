@@ -89,6 +89,30 @@ $$
 
 The last term is the error. It scales as $\Delta t^2$, so the method is **second-order accurate**: halving the step size reduces the error by about a factor of 4.
 
+## Why the energies are $n + \tfrac{1}{2}$
+
+In units $\hbar = m = \omega = 1$, the Schrödinger equation is $-\tfrac12\psi'' + \tfrac12 x^2\psi = E\psi$.
+
+Writing $\psi = h(x)\,e^{-x^2/2}$ turns it into
+
+$$
+h'' - 2x h' + (2E - 1) h = 0 .
+$$
+
+Substituting a power series $h = \sum_k a_k x^k$ gives the recursion
+
+$$
+a_{k+2} = \frac{2k + 1 - 2E}{(k+1)(k+2)}\, a_k .
+$$
+
+For large $k$, $a_{k+2}/a_k \approx 2/k$, which is the same growth as the series of $e^{x^2}$. If the series never stops, $\psi \sim e^{x^2/2}$ blows up and cannot be normalized. The only way out is for the series to terminate at some $k = n$, which requires $2n + 1 - 2E = 0$:
+
+$$
+E_n = n + \tfrac{1}{2} .
+$$
+
+The terminating polynomials are the Hermite polynomials, which is why $\psi_n = H_n(x)\,e^{-x^2/2}$ up to normalization.
+
 ## References
 
 - D. J. Griffiths, *Introduction to Quantum Mechanics*, Ch. 2 (harmonic oscillator)
