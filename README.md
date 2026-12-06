@@ -44,6 +44,16 @@ First-order perturbation theory prediction: E₀ ≈ E₀⁽⁰⁾ + ⟨ψ₀|λ
 to failure of perturbative QCD at low energies (requiring Lattice QCD) and 
 breakdown of weak-coupling approximations in quantum many-body systems.
 
+## Validation
+
+| Check | Result |
+|---|---|
+| Ground state $E_0$ vs exact $\tfrac12$ (N = 300, L = 8) | absolute error $8.95\times10^{-5}$ (relative $1.8\times10^{-4}$) |
+| First 10 levels vs $n + \tfrac12$ | all within 0.18% |
+| Convergence (N = 100 → 1600) | fitted order 2.001, as expected for the 3-point stencil |
+
+![Convergence of the ground-state energy](figures/convergence.png)
+
 ## Repository Structure
 qho_1d.py - #main QHO solver
 
