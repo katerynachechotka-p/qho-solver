@@ -1,3 +1,14 @@
+
+"""
+qho-1d.py
+Finite-difference solver for the 1D quantum harmonic oscillator.
+
+Units: hbar = m = omega = 1, so the exact energies are E_n = n + 1/2.
+Method: 3-point central-difference Laplacian on a uniform grid in [-L, L],
+Dirichlet boundaries (psi = 0 just outside the grid),
+diagonalization with numpy.linalg.eigh.
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.linalg import eigh
