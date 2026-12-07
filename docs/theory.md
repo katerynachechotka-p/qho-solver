@@ -113,10 +113,31 @@ $$
 
 The terminating polynomials are the Hermite polynomials, which is why $\psi_n = H_n(x)\,e^{-x^2/2}$ up to normalization.
 
+
+## Why the grid energies sit slightly below $n + \tfrac12$
+
+The three-point stencil applied to a plane wave $e^{ikx}$ gives
+
+$$
+\frac{e^{ik\Delta x} - 2 + e^{-ik\Delta x}}{\Delta x^2}\,e^{ikx} = -\left(k^2 - \frac{k^4 \Delta x^2}{12} + \dots\right) e^{ikx} .
+$$
+
+So the discrete kinetic energy $-\tfrac12 D_2$ is $\tfrac{k^2}{2} - \tfrac{k^4\Delta x^2}{24}$: slightly smaller than the true $\tfrac{k^2}{2}$. The grid systematically underestimates kinetic energy, so every eigenvalue comes out a little low.
+
+For the ground state, $\langle p^4 \rangle = \tfrac34$, so the predicted shift is
+
+$$
+\Delta E_0 \approx -\frac{\Delta x^2}{24}\langle p^4 \rangle = -\frac{\Delta x^2}{32} .
+$$
+
+With $N = 300$ and $L = 8$, $\Delta x = 16/299$, which predicts an error of $8.95 \times 10^{-5}$. That matches the measured error, so the solver behaves exactly as the theory says it should. Higher states oscillate faster (larger $k$), so their errors grow with $n$.
+
 ## References
 
 - D. J. Griffiths, *Introduction to Quantum Mechanics*, Ch. 2 (harmonic oscillator)
 - S. Brunton, "Numerical Differentiation with Finite Difference Derivatives" (YouTube lecture)
 - R. J. LeVeque, *Finite Difference Methods for Ordinary and Partial Differential Equations*, Ch. 1
+
+- 
 
 
